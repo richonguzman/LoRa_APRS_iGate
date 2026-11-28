@@ -111,6 +111,11 @@ namespace POWER_Utils {
                 PMU.enableALDO3();
             #endif
         #endif
+        #ifdef GPS_VCC_PIN
+            pinMode(GPS_VCC_PIN, OUTPUT);
+            digitalWrite(GPS_VCC_PIN, GPS_VCC_ON_STATE);
+            delay(100);
+        #endif
         // HELTEC_WIRELESS_TRACKER: GPS shares Vext (GPIO3) with the TFT, so it follows the display power (not controlled here)
         //gpsIsActive = true;
     }
@@ -126,6 +131,9 @@ namespace POWER_Utils {
             #else
                 PMU.disableALDO3();
             #endif
+        #endif
+        #ifdef GPS_VCC_PIN
+            digitalWrite(GPS_VCC_PIN, GPS_VCC_OFF_STATE);
         #endif
         // HELTEC_WIRELESS_TRACKER: GPS shares Vext with the TFT, turned off with it (see activateGPS)
         //gpsIsActive = false;

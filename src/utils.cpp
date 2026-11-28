@@ -307,6 +307,17 @@ namespace Utils {
     }
 
     void checkDisplayInterval() {
+        #ifdef DISPLAY_WAKE_BUTTON_PIN     // button press turns the display back on and restarts the timeout
+            static bool wakeButtonInit = false;
+            if (!wakeButtonInit) {
+                pinMode(DISPLAY_WAKE_BUTTON_PIN, INPUT_PULLUP);
+                wakeButtonInit = true;
+            }
+            if (digitalRead(DISPLAY_WAKE_BUTTON_PIN) == LOW) {
+                displayToggle(true);
+                lastScreenOn = millis();
+            }
+        #endif
         uint32_t lastDisplayTime = millis() - lastScreenOn;
         if (!Config.display.alwaysOn && lastDisplayTime >= Config.display.timeout * 1000) {
             displayToggle(false);
