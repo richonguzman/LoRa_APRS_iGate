@@ -115,7 +115,7 @@ function loadSettings(settings) {
     document.getElementById("aprs_is.server").value                     = settings.aprs_is.server;
     document.getElementById("aprs_is.port").value                       = settings.aprs_is.port;
     document.getElementById("aprs_is.filter").value                     = settings.aprs_is.filter;
-    document.getElementById("aprs_is.passcode").value                   = settings.aprs_is.passcode;
+    document.getElementById("aprs_is.passcode").value                   = String(settings.aprs_is.passcode ?? "").replace(/\s+/g, "");
     APRSISCheckbox.checked      = settings.aprs_is.active;
     APRSISGateMessages.disabled = !APRSISCheckbox.checked;
     APRSISGateObjects.disabled  = !APRSISCheckbox.checked;

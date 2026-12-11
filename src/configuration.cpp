@@ -69,6 +69,8 @@ bool Configuration::writeFile() {
         data["tacticalCallsign"]                    = tacticalCallsign;
 
         data["aprs_is"]["active"]                   = aprs_is.active;
+        aprs_is.passcode.trim();
+        aprs_is.passcode.replace(" ", "");
         data["aprs_is"]["passcode"]                 = aprs_is.passcode;
         data["aprs_is"]["server"]                   = aprs_is.server;
         data["aprs_is"]["port"]                     = aprs_is.port;
@@ -265,6 +267,8 @@ bool Configuration::readFile() {
             data["aprs_is"]["is2Metadata"].isNull()) needsRewrite = true;
         aprs_is.active                  = data["aprs_is"]["active"] | false;
         aprs_is.passcode                = data["aprs_is"]["passcode"] | "XYZWV";
+        aprs_is.passcode.trim();                    // clean spaces saved by older firmware
+        aprs_is.passcode.replace(" ", "");
         aprs_is.server                  = data["aprs_is"]["server"] | "rotate.aprs2.net";
         aprs_is.port                    = data["aprs_is"]["port"] | 14580;
         aprs_is.filter                  = data["aprs_is"]["filter"] | "m/10";

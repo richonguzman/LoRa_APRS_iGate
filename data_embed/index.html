@@ -961,7 +961,7 @@ body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-u
                                         </div>
                                     </div>
                                 </div>
-                                <div id="wifi-autoap-config" style="{{wifi.autoAP.enabled ? '' : 'display:none'}}">
+                                <div id="wifi-autoap-config">
                                     <div class="row mt-3">
                                         <div class="col-6">
                                             <label
@@ -1156,6 +1156,7 @@ body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-u
                                             id="aprs_is.passcode"
                                             class="form-control"
                                             value="XYZWV"
+                                            oninput="this.value = this.value.replace(/\s+/g, '');"
                                         />
                                     </div>
                                     <div class="col-4">
