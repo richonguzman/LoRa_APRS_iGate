@@ -219,6 +219,21 @@ namespace WEB_Utils {
             wifiap.ssid                   = getParamStringSafe("wifi.AP." + String(i) + ".ssid");
             wifiap.password               = getParamStringSafe("wifi.AP." + String(i) + ".password");
 
+            // IP settings per network: the fixed IP fields are only sent when "Fixed IP" is selected
+            wifiap.dhcp                   = getParamStringSafe("wifi.AP." + String(i) + ".dhcp", "1") != "0";
+            if (!wifiap.dhcp) {
+                wifiap.ip                 = getParamStringSafe("wifi.AP." + String(i) + ".ip");
+                wifiap.subnet             = getParamStringSafe("wifi.AP." + String(i) + ".subnet", "255.255.255.0");
+                wifiap.gateway            = getParamStringSafe("wifi.AP." + String(i) + ".gateway");
+                wifiap.dns1               = getParamStringSafe("wifi.AP." + String(i) + ".dns1");
+                wifiap.dns2               = getParamStringSafe("wifi.AP." + String(i) + ".dns2");
+                wifiap.ip.trim();
+                wifiap.subnet.trim();
+                wifiap.gateway.trim();
+                wifiap.dns1.trim();
+                wifiap.dns2.trim();
+            }
+
             Config.wifiAPs.push_back(wifiap);
         }
 

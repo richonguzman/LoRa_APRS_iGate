@@ -71,40 +71,9 @@ function loadSettings(settings) {
     document.getElementById("personalNote").value                       = settings.personalNote;
     document.getElementById("action.symbol").value                      = settings.beacon.overlay + settings.beacon.symbol;
 
-    document.querySelector(".list-networks").innerHTML                  = "";
-
     // Networks
-    const wifiNetworks = settings.wifi.AP || [];
-    const networksContainer = document.querySelector(".list-networks");
-
-    let networkCount = 0;
-
-    wifiNetworks.forEach((network) => {
-        const networkElement = document.createElement("div");
-        networkElement.classList.add("row", "network", "border-bottom", "py-2");
-
-        // Increment the name, id, and for attributes
-        const attributeName = `wifi.AP.${networkCount}`;
-        networkElement.innerHTML = `
-                  <div class="form-floating col-5 px-1 mb-2">
-                    <input type="text" class="form-control form-control-sm" name="${attributeName}.ssid" id="${attributeName}.ssid" value="${network.ssid}">
-                    <label for="${attributeName}.ssid">SSID</label>
-                  </div>
-                  <div class="form-floating col-5 px-1 mb-2">
-                    <input type="password" class="form-control form-control-sm" name="${attributeName}.password" id="${attributeName}.password" value="${network.password}">
-                    <label for="${attributeName}.password">Passphrase</label>
-                  </div>
-                  <div class="col-2 d-flex align-items-center justify-content-end">
-                    <div class="btn-group" role="group">
-                      <button type="button" class="btn btn-sm btn-danger" title="Delete" onclick="return this.parentNode.parentNode.parentNode.remove();"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
-              <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
-            </svg><span class="visually-hidden">Delete</span></button>
-                    </div>
-                  </div>
-                `;
-        networksContainer.appendChild(networkElement);
-        networkCount++;
-    });
+    document.querySelector(".list-networks").innerHTML                  = "";
+    (settings.wifi.AP || []).forEach((network) => addNetworkElement(network));
     document.getElementById("startupDelay").value                       = settings.other.startupDelay;
 
     // APRS-IS
@@ -507,40 +476,100 @@ function toggleWiFiAutoAPFields() {
     if (autoAPConfig) autoAPConfig.style.display = isEnabled ? 'block' : 'none';
 }
 
-document.querySelector(".new button").addEventListener("click", function () {
-    const networksContainer = document.querySelector(".list-networks");
+// WiFi networks: one row per network (SSID / passphrase / delete) with its own IP settings (DHCP or fixed IP)
+const IPV4_PATTERN = "((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])";
 
-    let networkCount = document.querySelectorAll(".network").length;
-
+function addNetworkElement(network = {}) {
     const networkElement = document.createElement("div");
-
     networkElement.classList.add("row", "network", "border-bottom", "py-2");
 
-    // Increment the name, id, and for attributes
-    const attributeName = `wifi.AP.${networkCount}`;
+    const ipField = (field, label) => `
+                <div class="form-floating col-6 col-md-4 px-1 mb-2">
+                <input type="text" class="form-control form-control-sm" data-field="${field}" placeholder="" pattern="${IPV4_PATTERN}" inputmode="decimal">
+                <label>${label}</label>
+                </div>`;
+
     networkElement.innerHTML = `
                 <div class="form-floating col-6 col-md-5 px-1 mb-2">
-                <input type="text" class="form-control form-control-sm" name="${attributeName}.ssid" id="${attributeName}.ssid" placeholder="" >
-                <label for="${attributeName}.ssid">SSID</label>
+                <input type="text" class="form-control form-control-sm" data-field="ssid" placeholder="">
+                <label>SSID</label>
                 </div>
                 <div class="form-floating col-6 col-md-5 px-1 mb-2">
-                <input type="password" class="form-control form-control-sm" name="${attributeName}.password" id="${attributeName}.password" placeholder="">
-                <label for="${attributeName}.password">Passphrase</label>
+                <input type="password" class="form-control form-control-sm" data-field="password" placeholder="">
+                <label>Passphrase</label>
                 </div>
                 <div class="col-4 col-md-2 d-flex align-items-center justify-content-end">
                 <div class="btn-group" role="group">
-                    <button type="button" class="btn btn-sm btn-danger" title="Delete" onclick="return this.parentNode.parentNode.parentNode.remove();"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                    <button type="button" class="btn btn-sm btn-danger" title="Delete"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
             <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
         </svg><span class="visually-hidden">Delete</span></button>
                 </div>
                 </div>
+                <div class="form-floating col-12 col-md-4 px-1 mb-2">
+                <select class="form-select form-select-sm" data-field="dhcp">
+                    <option value="1">DHCP (automatic)</option>
+                    <option value="0">Fixed IP</option>
+                </select>
+                <label>IP configuration</label>
+                </div>
+                <div class="col-12 px-0 network-static-ip">
+                <div class="row mx-0">
+                ${ipField("ip", "IP address")}
+                ${ipField("subnet", "Subnet mask")}
+                ${ipField("gateway", "Gateway")}
+                ${ipField("dns1", "DNS 1 (empty = gateway)")}
+                ${ipField("dns2", "DNS 2 (optional)")}
+                </div>
+                </div>
             `;
-    networksContainer.appendChild(networkElement);
 
-    networkCount++;
+    // Values set through the DOM, not the HTML string: an SSID or passphrase with quotes can't break the page
+    const set = (field, value) => { networkElement.querySelector(`[data-field="${field}"]`).value = value ?? ""; };
+    set("ssid",     network.ssid);
+    set("password", network.password);
+    set("dhcp",     network.dhcp === false ? "0" : "1");    // missing (older config) = DHCP
+    set("ip",       network.ip);
+    set("subnet",   network.subnet || "255.255.255.0");
+    set("gateway",  network.gateway);
+    set("dns1",     network.dns1);
+    set("dns2",     network.dns2);
 
-    // Add the new network element to the end of the document
-    document.querySelector(".new").before(networkElement);
+    networkElement.querySelector('[data-field="dhcp"]').addEventListener("change", () => toggleStaticIPFields(networkElement));
+    networkElement.querySelector("button").addEventListener("click", () => {
+        networkElement.remove();
+        renumberNetworks();
+    });
+
+    document.querySelector(".list-networks").appendChild(networkElement);
+    toggleStaticIPFields(networkElement);
+    renumberNetworks();
+}
+
+// Fixed IP fields only shown (and sent / validated) when the network is set to Fixed IP
+function toggleStaticIPFields(networkElement) {
+    const isStatic = networkElement.querySelector('[data-field="dhcp"]').value === "0";
+    networkElement.querySelector(".network-static-ip").classList.toggle("d-none", !isStatic);
+    networkElement.querySelectorAll(".network-static-ip input").forEach((input) => {
+        input.disabled = !isStatic;
+        input.required = isStatic && ["ip", "subnet", "gateway"].includes(input.dataset.field);
+    });
+}
+
+// Names must be wifi.AP.0, wifi.AP.1... in order: the board reads indexes 0..wifi.APs-1
+function renumberNetworks() {
+    document.querySelectorAll(".list-networks .network").forEach((networkElement, index) => {
+        networkElement.querySelectorAll("[data-field]").forEach((input) => {
+            const name = `wifi.AP.${index}.${input.dataset.field}`;
+            input.name = name;
+            input.id = name;
+            const label = input.parentNode.querySelector("label");
+            if (label) label.htmlFor = name;
+        });
+    });
+}
+
+document.querySelector(".new button").addEventListener("click", function () {
+    addNetworkElement();
 });
 
 document
@@ -592,8 +621,9 @@ function checkConnection() {
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    renumberNetworks();
     document.getElementById("wifi.APs").value =
-        document.querySelectorAll(".network").length;
+        document.querySelectorAll(".list-networks .network").length;
 
     fetch(form.action, {
         method: form.method,
