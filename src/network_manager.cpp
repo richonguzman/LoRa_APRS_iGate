@@ -50,6 +50,10 @@ bool NetworkManager::_connectWiFi(const WiFiNetwork& network) {
 
     WiFi.mode(_wifiAPmode ? WIFI_AP_STA : WIFI_STA);
 
+    // Each network has its own IP settings: apply them (static or DHCP) before every attempt,
+    // so a static IP from a previous network never stays on a DHCP one.
+    _applyWiFiIP(network);
+
     Serial.println("[NM] Attempting to connect to WiFi: " + network.ssid);
     _lastWiFiDisconnectReason = 0;
     WiFi.begin(network.ssid.c_str(), network.psk.c_str());
@@ -72,7 +76,14 @@ bool NetworkManager::_connectWiFi(const WiFiNetwork& network) {
     }
     Serial.println();
 
-    if (isWiFiConnected()) return true;
+    if (isWiFiConnected()) {
+        Serial.println("[NM] WiFi connected (" + String(network.useStaticIP ? "static IP" : "DHCP") + ")"
+                        + " IP: " + WiFi.localIP().toString()
+                        + " GW: " + WiFi.gatewayIP().toString()
+                        + " Mask: " + WiFi.subnetMask().toString()
+                        + " DNS: " + WiFi.dnsIP(0).toString() + " / " + WiFi.dnsIP(1).toString());
+        return true;
+    }
 
     if (_isWiFiAuthFailure()) {
         Serial.println("[NM] Wrong WiFi password for SSID: " + network.ssid);
@@ -80,6 +91,26 @@ bool NetworkManager::_connectWiFi(const WiFiNetwork& network) {
     }
     Serial.println("[NM] Failed to connect to WiFi after " + String(attempts) + " attempts. SSID: " + network.ssid);
     return false;
+}
+
+bool NetworkManager::_applyWiFiIP(const WiFiNetwork& network) {
+    if (network.useStaticIP) {
+        if (WiFi.config(network.ip, network.gateway, network.subnet, network.dns1, network.dns2)) {
+            Serial.println("[NM] WiFi static IP for " + network.ssid + ": " + network.ip.toString()
+                            + " GW: " + network.gateway.toString()
+                            + " Mask: " + network.subnet.toString()
+                            + " DNS: " + network.dns1.toString() + " / " + network.dns2.toString());
+            return true;
+        }
+        Serial.println("[NM] Could not set WiFi static IP for " + network.ssid + ", using DHCP");
+    }
+
+    // IP 0.0.0.0 = drop any static IP and go back to DHCP
+    if (!WiFi.config(IPAddress(0, 0, 0, 0), IPAddress(0, 0, 0, 0), IPAddress(0, 0, 0, 0))) {
+        Serial.println("[NM] Warning: could not set WiFi DHCP for " + network.ssid);
+        return false;
+    }
+    return !network.useStaticIP;
 }
 
 bool NetworkManager::_isWiFiAuthFailure() const {
@@ -212,6 +243,7 @@ void NetworkManager::addWiFiNetwork(const String& ssid, const String& psk) {
     if (index >= 0) {
         Serial.println("[NM] Updating WiFi network: " + ssid);
         _wifiNetworks[static_cast<size_t>(index)].psk = psk;
+        _wifiNetworks[static_cast<size_t>(index)].useStaticIP = false;    // back to DHCP unless setWiFiNetworkStaticIP() follows
         return;
     }
 
@@ -220,6 +252,31 @@ void NetworkManager::addWiFiNetwork(const String& ssid, const String& psk) {
     network.ssid = ssid;
     network.psk = psk;
     _wifiNetworks.push_back(network);
+}
+
+bool NetworkManager::setWiFiNetworkStaticIP(const String& ssid, const String& staticIP, const String& gateway, const String& subnet, const String& dns1, const String& dns2) {
+    int index = _findWiFiNetworkIndex(ssid);
+    if (index < 0) {
+        return false;
+    }
+    WiFiNetwork& network = _wifiNetworks[static_cast<size_t>(index)];
+    network.useStaticIP = false;
+
+    IPAddress ip, gw, sn, d1, d2;
+    if (!ip.fromString(staticIP) || !gw.fromString(gateway) || !sn.fromString(subnet) ||
+        (!dns1.isEmpty() && !d1.fromString(dns1)) ||
+        (!dns2.isEmpty() && !d2.fromString(dns2))) {
+        Serial.println("[NM] Invalid static IP configuration for WiFi " + ssid + ", using DHCP");
+        return false;
+    }
+
+    network.ip          = ip;
+    network.gateway     = gw;
+    network.subnet      = sn;
+    network.dns1        = dns1.isEmpty() ? gw : d1;    // no DNS given: without one names (APRS-IS, NTP...) don't resolve, so use the gateway (most routers answer DNS)
+    network.dns2        = d2;
+    network.useStaticIP = true;
+    return true;
 }
 
 void NetworkManager::clearWiFiNetworks() {

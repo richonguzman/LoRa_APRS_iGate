@@ -28,6 +28,12 @@ class WiFi_AP {
 public:
     String  ssid;
     String  password;
+    bool    dhcp        = true;     // true = DHCP, false = static IP below
+    String  ip          = "";
+    String  gateway     = "";
+    String  subnet      = "255.255.255.0";
+    String  dns1        = "";
+    String  dns2        = "";
 };
 
 class WiFi_Auto_AP {

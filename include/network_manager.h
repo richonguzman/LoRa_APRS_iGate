@@ -32,6 +32,12 @@ private:
     public:
         String ssid;
         String psk;
+        bool useStaticIP = false;   // false = DHCP
+        IPAddress ip;
+        IPAddress gateway;
+        IPAddress subnet;
+        IPAddress dns1;             // 0.0.0.0 = not set
+        IPAddress dns2;
     };
 
     bool _wifiAPmode = false;
@@ -48,6 +54,7 @@ private:
 
     int _findWiFiNetworkIndex(const String& ssid) const;
     bool _connectWiFi(const WiFiNetwork& network);
+    bool _applyWiFiIP(const WiFiNetwork& network);
     bool _isWiFiAuthFailure() const;
     void _processAPTimeout();
     void _onNetworkEvent(arduino_event_id_t event, arduino_event_info_t /*info*/);
@@ -70,6 +77,7 @@ public:
     bool disableAP();
     void setAPTimeout(unsigned long timeout);
     void addWiFiNetwork(const String& ssid, const String& psk = "");
+    bool setWiFiNetworkStaticIP(const String& ssid, const String& staticIP, const String& gateway, const String& subnet, const String& dns1, const String& dns2);
     void clearWiFiNetworks();
     bool hasWiFiNetworks() const;
     size_t getWiFiNetworkCount() const;

@@ -93,6 +93,9 @@ namespace WIFI_Utils {
             const WiFi_AP& wifiAP = Config.wifiAPs[i];
             if (wifiAP.ssid.isEmpty()) continue;
             networkManager->addWiFiNetwork(wifiAP.ssid, wifiAP.password);
+            if (!wifiAP.dhcp) {
+                networkManager->setWiFiNetworkStaticIP(wifiAP.ssid, wifiAP.ip, wifiAP.gateway, wifiAP.subnet, wifiAP.dns1, wifiAP.dns2);
+            }
         }
 
         if (!networkManager->hasWiFiNetworks()) {
