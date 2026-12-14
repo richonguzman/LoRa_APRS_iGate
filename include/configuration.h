@@ -222,7 +222,6 @@ public:
 
 private:
     bool readFile();
-    String _filePath;
 };
 
 #endif

@@ -26,7 +26,6 @@
 
 extern Configuration    Config;
 extern NetworkManager   *networkManager;
-extern String           versionDate;
 extern String           versionNumber;
 
 WiFiUDP udpClient;

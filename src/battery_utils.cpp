@@ -25,7 +25,6 @@
 
 
 extern  Configuration                   Config;
-extern  uint32_t                        lastBatteryCheck;
 
 bool    shouldSleepLowVoltage           = false;
 

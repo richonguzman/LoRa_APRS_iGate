@@ -84,7 +84,6 @@ WiFiClient          mqttClient;
 NetworkManager      *networkManager;
 
 bool                isUpdatingOTA           = false;
-uint32_t            lastBatteryCheck        = 0;
 
 bool                backupDigiMode          = false;
 bool                modemLoggedToAPRSIS     = false;
