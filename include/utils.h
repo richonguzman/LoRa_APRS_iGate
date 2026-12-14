@@ -22,6 +22,8 @@
 #include <APRSPacketLib.h>
 #include <Arduino.h>
 
+#define RECEIVED_PACKETS_MAX    20      // Received Packets list in the WebUI (RP2350: RXPKT_MAX in rp2350/eth_web.cpp)
+
 class ReceivedPacket {
 public:
     String  rxDate;

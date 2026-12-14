@@ -46,7 +46,7 @@ void ethWebAddMessage(const String &from, const String &text, const String &via)
 // --- received LoRa packets log (shown in the Received packets view) ---
 struct RxPkt { String frame; int rssi; float snr; uint32_t when; };
 static std::vector<RxPkt> rxPackets;           // netTask-owned, newest pushed to back
-static const size_t RXPKT_MAX = 10;
+static const size_t RXPKT_MAX = 20;           // same as RECEIVED_PACKETS_MAX (utils.h) on the ESP32 boards
 
 void ethWebAddPacket(const String &frame, int rssi, float snr) {
     if (rxPackets.size() >= RXPKT_MAX) rxPackets.erase(rxPackets.begin());

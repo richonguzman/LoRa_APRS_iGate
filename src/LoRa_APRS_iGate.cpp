@@ -69,7 +69,7 @@ ___________________________________________________________________*/
 #endif
 
 
-String              versionDate             = "2026-12-12";
+String              versionDate             = "2026-12-13";
 String              versionNumber           = "4.0.5";
 Configuration       Config;
 WiFiClient          aprsIsClient;

@@ -340,7 +340,7 @@ namespace LoRa_Utils {
 
                             lastAprsPacket = APRSPacketLib::processReceivedPacket(packet.substring(3), rssi, snr, freqError);
                             if (Config.digi.ecoMode == 0) {
-                                if (receivedPackets.size() >= 10) {
+                                if (receivedPackets.size() >= RECEIVED_PACKETS_MAX) {
                                     receivedPackets.erase(receivedPackets.begin());
                                 }
                                 ReceivedPacket receivedPacket;
