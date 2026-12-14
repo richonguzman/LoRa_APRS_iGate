@@ -71,6 +71,7 @@ public:
     void loop();
 
     void setHostName(const String& hostName);
+    String getHostName() const;
 
     // WiFi methods
     bool setupAP(String apName, String apPsk = "");

@@ -480,6 +480,17 @@ namespace WEB_Utils {
             server.onNotFound(handleNotFound);
 
             server.begin();
+
+            // mDNS for everyone (not only with the TNC server): the WebUI at http://igate-<callsign>.local
+            // The TNC adds its "_kiss-tnc._tcp" service on top when it's active (TNC_Utils::setup)
+            String host = networkManager->getHostName();
+            if (MDNS.begin(host.c_str())) {
+                MDNS.setInstanceName("LoRa APRS iGate " + Config.callsign);     // user-friendly name shown by DNS-SD clients (aprs.fi iOS, Bonjour browsers)
+                MDNS.addService("http", "tcp", 80);
+                Serial.println("mDNS Host: " + host + ".local");
+            } else {
+                Serial.println("Error Starting mDNS");
+            }
         }
     }
 

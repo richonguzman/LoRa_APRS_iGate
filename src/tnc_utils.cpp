@@ -52,20 +52,12 @@ namespace TNC_Utils {
         if (Config.tnc.enableServer && Config.digi.ecoMode == 0 && networkManager->hasActiveInterface()) {   // no WiFi STA/AP or Ethernet started = no TCP/IP stack
             tncServer.stop();
             tncServer.begin();
-            String host = "igate-" + Config.callsign;
-            if (!MDNS.begin(host.c_str())) {
-                Serial.println("Error Starting mDNS");
-                tncServer.stop();
-                return;
-            }
-            if (Config.tnc.kissProtocol) {      // "_kiss-tnc._tcp" (TCP-KISS-DNS-SD spec): only announce when the server really talks KISS
-                MDNS.setInstanceName("LoRa APRS iGate " + Config.callsign);     // user-friendly name shown by DNS-SD clients (aprs.fi iOS)
+            if (Config.tnc.kissProtocol) {      // "_kiss-tnc._tcp" (TCP-KISS-DNS-SD spec): only announce when the server really talks KISS (mDNS itself started by WEB_Utils::setup)
                 if (!MDNS.addService("kiss-tnc", "tcp", TNC_PORT)) {
                     Serial.println("Error: Could not add mDNS service");
                 }
             }
             Serial.println("TNC server started successfully");
-            Serial.println("mDNS Host: " + host + ".local");
         }
     }
 

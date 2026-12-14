@@ -189,6 +189,10 @@ void NetworkManager::setHostName(const String& hostName) {
     _hostName = hostName;
 }
 
+String NetworkManager::getHostName() const {
+    return _hostName;
+}
+
 // WiFi methods
 
 bool NetworkManager::setupAP(String apName, String apPsk) {

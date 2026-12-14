@@ -107,7 +107,9 @@ void setup() {
     if (Config.wifiAutoAP.enabled) {
         networkManager->setAPTimeout(Config.wifiAutoAP.timeout * 60 * 1000); // Convert minutes to milliseconds
     }
-    networkManager->setHostName("iGATE-" + Config.callsign);
+    String hostName = "igate-" + Config.callsign;       // same name for DHCP and mDNS (http://igate-<callsign>.local)
+    hostName.toLowerCase();
+    networkManager->setHostName(hostName);
     POWER_Utils::setup();
     #ifdef FAN_CTRL_PIN
         THERMAL_Utils::setup();
