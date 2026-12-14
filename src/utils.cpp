@@ -53,7 +53,6 @@ extern String               iGateAPRSISBeaconPacket;
 extern String               iGateLoRaBeaconPacket;
 extern int                  rssi;
 extern float                snr;
-extern int                  freqError;
 extern String               distance;
 extern int                  wxModuleType;
 extern bool                 backupDigiMode;

@@ -27,7 +27,6 @@
 
 
 extern Configuration            Config;
-extern String                   fourthLine;
 extern bool                     shouldSleepLowVoltage;
 
 std::vector<LastHeardStation>   lastHeardStations;

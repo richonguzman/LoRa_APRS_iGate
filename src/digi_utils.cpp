@@ -31,13 +31,6 @@
 extern Configuration    Config;
 extern uint32_t         lastScreenOn;
 extern APRSPacket       lastAprsPacket;
-extern String           firstLine;
-extern String           secondLine;
-extern String           thirdLine;
-extern String           fourthLine;
-extern String           fifthLine;
-extern String           sixthLine;
-extern String           seventhLine;
 extern bool             backupDigiMode;
 
 
