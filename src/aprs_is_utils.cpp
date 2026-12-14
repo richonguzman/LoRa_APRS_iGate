@@ -237,33 +237,10 @@ namespace APRS_IS_Utils {
         outputPacket.concat(",TCPIP,");
         outputPacket.concat(Config.callsign);
         outputPacket.concat("*");
-        int colonEqualIndex         = packet.indexOf(":=");
-        int doubleColonIndex        = packet.indexOf("::");
-        int colonInvAccentIndex     = packet.indexOf(":`");
 
         switch (packetType) {
-            case 0: // gps
-                if (colonEqualIndex > 0) {
-                    outputPacket += packet.substring(colonEqualIndex);
-                } else {
-                    outputPacket += packet.substring(packet.indexOf(":!"));
-                }
-                break;
             case 1: // messages
-                outputPacket += packet.substring(doubleColonIndex);
-                break;
-            case 2: // status
-                outputPacket += packet.substring(packet.indexOf(":>"));
-                break;
-            case 3: // telemetry
-                outputPacket += packet.substring(doubleColonIndex);
-                break;
-            case 4: // mic-e
-                if (colonInvAccentIndex > 0) {
-                    outputPacket += packet.substring(colonInvAccentIndex);
-                } else {
-                    outputPacket += packet.substring(packet.indexOf(":'"));
-                }
+                outputPacket += packet.substring(packet.indexOf("::"));
                 break;
             case 5: // object
                 outputPacket += packet.substring(packet.indexOf(":;"));
