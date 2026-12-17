@@ -180,6 +180,9 @@ namespace WEB_Utils {
     }
 
     void handleWriteConfiguration(AsyncWebServerRequest *request) {
+        if(Config.webadmin.active && !request->authenticate(Config.webadmin.username.c_str(), Config.webadmin.password.c_str()))
+            return request->requestAuthentication();
+
         Serial.println("Got new Configuration Data from www");
 
         auto getParamStringSafe = [&](const String& name, const String& defaultValue = "") -> String {
@@ -401,6 +404,13 @@ namespace WEB_Utils {
     }
 
     void handleAction(AsyncWebServerRequest *request) {
+        if(Config.webadmin.active && !request->authenticate(Config.webadmin.username.c_str(), Config.webadmin.password.c_str()))
+            return request->requestAuthentication();
+
+        if (!request->hasParam("type", false)) {
+            request->send(400, "text/plain", "Missing type");
+            return;
+        }
         String type = request->getParam("type", false)->value();
 
         if (type == "send-beacon") {
