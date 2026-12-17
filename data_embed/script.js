@@ -1124,16 +1124,18 @@ window.showMap = function () {
             const callsign = config.callsign || "iGate";
             mapInstance.setView([lat, lon], (lat || lon) ? 12 : 2);
 
-            if (lat || lon) {                       // rombo rojo en la posición del iGate
+            if (lat || lon) {                       // símbolo APRS configurado del iGate (con su indicativo al costado)
                 iGateLatLng = L.latLng(lat, lon);   // guardar para incluirlo en el auto-fit
-                const iGateIcon = L.divIcon({
+                const iGateSymbol = ((config.beacon && config.beacon.overlay) || "") +
+                                    ((config.beacon && config.beacon.symbol)  || "");
+                const iGateIcon = getAprsSymbolIcon(iGateSymbol, callsign) || L.divIcon({   // respaldo: rombo rojo si el símbolo no es válido
                     className: "igate-marker",
                     html: '<div style="width:14px;height:14px;background:#e23b3b;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 0 4px rgba(0,0,0,.6);"></div>',
                     iconSize: [18, 18],
                     iconAnchor: [9, 9]
                 });
-                L.marker([lat, lon], { icon: iGateIcon })
-                    .bindPopup(`<b>${callsign}</b><br>This station`)
+                L.marker([lat, lon], { icon: iGateIcon, zIndexOffset: 1000 })   // por encima de las demás estaciones
+                    .bindPopup(`<b>${escapeHtml(callsign)}</b><br>This station`)
                     .addTo(mapInstance);        // directo al mapa: no se borra en los refrescos
             }
         })
