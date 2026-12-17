@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Ricardo Guzman - CA2RXU
+/* Copyright (C) 2026 Ricardo Guzman - CE2RXU
  *
  * This file is part of LoRa APRS iGate.
  *
@@ -129,7 +129,7 @@ namespace Utils {
         } else {
             Serial.println("ON / Only Serial Output)");
         }
-        displayShow(" LoRa APRS", "", "", "   ( iGATE & DIGI )", "", "" , "  CA2RXU  " + versionDate, 4000);
+        displayShow(" LoRa APRS", "", "", "   ( iGATE & DIGI )", "", "" , "  CE2RXU  " + versionDate, 4000);
         #ifdef INTERNAL_LED_PIN
             digitalWrite(INTERNAL_LED_PIN,LOW);
         #endif

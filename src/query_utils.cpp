@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Ricardo Guzman - CA2RXU
+/* Copyright (C) 2026 Ricardo Guzman - CE2RXU
  *
  * This file is part of LoRa APRS iGate.
  *
@@ -51,7 +51,7 @@ namespace QUERY_Utils {
         if (queryQuestion == "?APRS?" || queryQuestion == "?" || queryQuestion == "HELP") {
             answer.concat("?APRSV ?APRSP ?APRSL ?APRSSR ?EM=? ?TX=? "); // ?APRSH ?WHERE callsign
         } else if (queryQuestion == "?APRSV") {
-            answer.concat("CA2RXU_LoRa_iGate v");
+            answer.concat("CE2RXU_LoRa_iGate v");
             answer.concat(versionNumber);
             answer.concat(" ");
             answer.concat(versionDate);

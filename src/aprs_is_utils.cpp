@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Ricardo Guzman - CA2RXU
+/* Copyright (C) 2026 Ricardo Guzman - CE2RXU
  *
  * This file is part of LoRa APRS iGate.
  *
@@ -86,7 +86,7 @@ namespace APRS_IS_Utils {
             aprsAuth += Config.callsign;
             aprsAuth += " pass ";
             aprsAuth += Config.aprs_is.passcode;
-            aprsAuth += " vers CA2RXUiGate ";
+            aprsAuth += " vers CE2RXUiGate ";
             aprsAuth += versionNumber;
             aprsAuth += " filter ";
             aprsAuth += Config.aprs_is.filter;

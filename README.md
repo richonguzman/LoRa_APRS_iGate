@@ -1,4 +1,4 @@
-# CA2RXU LoRa APRS iGate/Digipeater
+# CE2RXU LoRa APRS iGate/Digipeater
 
 This firmware is for using ESP32 based boards with LoRa Modules and GPS to live in the APRS world.
 
@@ -12,7 +12,7 @@ ____________________________________________________
 # <a href="https://richonguzman.github.io/lora-igate-web-flasher/installer.html" target="_blank">WEB FLASHER/INSTALLER</a>
 
 
-# <a href="https://drive.google.com/file/d/1Hff_Szd7ks8RC7_RiV6POxPJlclbO05M/view?usp=sharing" target="_blank">LoRa APRS iGate CA2RXU Firmware Manual</a>
+# <a href="https://drive.google.com/file/d/1Hff_Szd7ks8RC7_RiV6POxPJlclbO05M/view?usp=sharing" target="_blank">LoRa APRS iGate CE2RXU Firmware Manual</a>
 
 ____________________________________________________
 
@@ -176,4 +176,4 @@ ____________________________________________________
 
 __________________________________________
 
-# Hope You Enjoy this, 73! CA2RXU, Valparaiso, Chile
+# Hope You Enjoy this, 73! CE2RXU, Valparaiso, Chile

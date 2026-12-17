@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Ricardo Guzman - CA2RXU
+/* Copyright (C) 2026 Ricardo Guzman - CE2RXU
  *
  * This file is part of LoRa APRS iGate.
  *

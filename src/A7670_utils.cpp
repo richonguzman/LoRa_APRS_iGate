@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Ricardo Guzman - CA2RXU
+/* Copyright (C) 2026 Ricardo Guzman - CE2RXU
  *
  * This file is part of LoRa APRS iGate.
  *
@@ -171,7 +171,7 @@
             loginInfo += Config.callsign;
             loginInfo += " pass ";
             loginInfo += String(Config.aprs_is.passcode);
-            loginInfo += " vers CA2RXU_LoRa_iGate 1.3 filter ";
+            loginInfo += " vers CE2RXU_LoRa_iGate 4.0 filter ";
             loginInfo += Config.aprs_is.filter;
             Serial.println("-----> Connecting to APRS IS");
             while (!modemStartUp) {

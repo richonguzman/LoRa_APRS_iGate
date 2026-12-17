@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Ricardo Guzman - CA2RXU
+/* Copyright (C) 2026 Ricardo Guzman - CE2RXU
  *
  * This file is part of LoRa APRS iGate.
  *
@@ -35,7 +35,7 @@ namespace {
     String createSyslogStart() {
         String syslogStartPacket = "<165>1 - ";
         syslogStartPacket.concat(Config.callsign);
-        syslogStartPacket.concat(" CA2RXU_LoRa_iGate_");
+        syslogStartPacket.concat(" CE2RXU_LoRa_iGate_");
         syslogStartPacket.concat(versionNumber);
         syslogStartPacket.concat(" - - - "); //RFC5424 The Syslog Protocol
         return syslogStartPacket;
