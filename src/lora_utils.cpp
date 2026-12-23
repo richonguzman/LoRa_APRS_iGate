@@ -153,7 +153,7 @@ namespace LoRa_Utils {
 
         radio.setSpreadingFactor(Config.loramodule.rxSpreadingFactor);
         radio.setCodingRate(Config.loramodule.rxCodingRate4);
-        float signalBandwidth = Config.loramodule.rxSignalBandwidth / 1000;
+        float signalBandwidth = (float)Config.loramodule.rxSignalBandwidth / 1000;     // float division: 62500 -> 62.5
         radio.setBandwidth(signalBandwidth);
         radio.setCRC(true);
 
@@ -194,7 +194,7 @@ namespace LoRa_Utils {
         radio.setFrequency(freq);
         radio.setSpreadingFactor(Config.loramodule.txSpreadingFactor);
         radio.setCodingRate(Config.loramodule.txCodingRate4);
-        float signalBandwidth = Config.loramodule.txSignalBandwidth / 1000;
+        float signalBandwidth = (float)Config.loramodule.txSignalBandwidth / 1000;     // float division: 62500 -> 62.5
         radio.setBandwidth(signalBandwidth);
     }
 
@@ -203,7 +203,7 @@ namespace LoRa_Utils {
         radio.setFrequency(freq);
         radio.setSpreadingFactor(Config.loramodule.rxSpreadingFactor);
         radio.setCodingRate(Config.loramodule.rxCodingRate4);
-        float signalBandwidth = Config.loramodule.rxSignalBandwidth / 1000;
+        float signalBandwidth = (float)Config.loramodule.rxSignalBandwidth / 1000;     // float division: 62500 -> 62.5
         radio.setBandwidth(signalBandwidth);
     }
 
