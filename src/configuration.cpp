@@ -219,7 +219,12 @@ bool Configuration::writeFile() {
 
         serializeJson(data, configFile);
         configFile.close();
-        return true;
+
+        File savedFile = IGATE_FS.open("/igate_conf.json", "r");       // with the flash full or damaged nothing fails until here
+        bool saved = savedFile && savedFile.size() == measureJson(data);
+        if (savedFile) savedFile.close();
+        if (!saved) Serial.println("Error: config was not completely saved");
+        return saved;
     } catch (...) {
         Serial.println("Error: Exception occurred while saving config");
         configFile.close();
@@ -494,9 +499,12 @@ bool Configuration::readFile() {
 
         if (needsRewrite) {
             Serial.println("Config JSON incomplete, rewriting...");
-            writeFile();
-            delay(1000);
-            IGATE_RESTART();
+            if (writeFile()) {
+                delay(1000);
+                IGATE_RESTART();
+            } else {                        // a restart would end here again: keep going with the values in memory
+                Serial.println("Config could not be rewritten, using it from memory");
+            }
         }
         Serial.println("Config read successfuly");
         return true;
@@ -651,6 +659,7 @@ void Configuration::setup() {
         LittleFS.format();
         if (!IGATE_FS_BEGIN()) {
             Serial.println("File system unusable after format");
+            setDefaultValues();
             return;
         }
         Serial.println("File system formatted and mounted");
@@ -659,6 +668,7 @@ void Configuration::setup() {
 
         if (!SPIFFS.begin(true)) {
             Serial.println("SPIFFS Format Failed");
+            setDefaultValues();
             return;
         }
         Serial.println("SPIFFS Ready");
@@ -682,17 +692,14 @@ void Configuration::setup() {
             IGATE_FS_BEGIN();
             ok = writeFile();
         }
+#endif
         if (ok) {
             delay(1000);
             IGATE_RESTART();
         } else {
             Serial.println("Config could not be persisted — continuing with defaults");
         }
-#else
-        (void)ok;
-        delay(1000);
-        IGATE_RESTART();
-#endif
+        return;
     }
 
     readFile();
