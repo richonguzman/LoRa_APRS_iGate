@@ -1134,12 +1134,16 @@ body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-u
                                             >Port</label
                                         >
                                         <input
-                                            type="text"
+                                            type="number"
                                             name="aprs_is.port"
                                             id="aprs_is.port"
                                             placeholder="14580"
                                             class="form-control"
                                             value="14580"
+                                            required=""
+                                            step="1"
+                                            min="1"
+                                            max="65535"
                                         />
                                     </div>
                                 </div>
@@ -1690,11 +1694,15 @@ body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-u
                                             >Port</label
                                         >
                                         <input
-                                            type="text"
+                                            type="number"
                                             name="syslog.port"
                                             id="syslog.port"
                                             placeholder="1514"
                                             class="form-control"
+                                            required=""
+                                            step="1"
+                                            min="1"
+                                            max="65535"
                                         />
                                     </div>
 
@@ -1923,7 +1931,8 @@ body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-u
                                                 placeholder="1883"
                                                 required=""
                                                 step="1"
-                                                min="0"
+                                                min="1"
+                                                max="65535"
                                             />
                                         </div>
                                     </div>
