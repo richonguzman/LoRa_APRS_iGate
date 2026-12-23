@@ -243,6 +243,11 @@ namespace LoRa_Utils {
 
     void sendNewPacket(const String& newPacket) {
         if (!Config.loramodule.txActive) return;
+        // never Tx as NOCALL: checks only the header (sender and path), a remote ?TX=ON can turn Tx on after startup
+        if (APRSPacketLib::checkNocall(newPacket.substring(0, newPacket.indexOf(":")))) {
+            Utils::println("Tx blocked, callsign is NOCALL: " + newPacket);
+            return;
+        }
         #ifdef FAN_CTRL_PIN
             if (THERMAL_Utils::isTxBlocked()) {
                 Utils::println("Thermal: Tx blocked (over-temperature), packet dropped: " + newPacket);

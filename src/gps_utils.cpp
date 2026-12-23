@@ -118,24 +118,23 @@ namespace GPS_Utils {
     void generateBeacons() {
         String beaconCallsign = Config.callsign;
 
-        if (Config.callsign.indexOf("NOCALL-10") != 0) {
-            if (!stationCallsignIsValid) {
-                displayShow("***** ERROR ******", "CALLSIGN = NOT VALID!", "", "Only Rx Mode Active", 3000);
-                Config.loramodule.txActive  = false;
-                Config.aprs_is.messagesToRF = false;
-                Config.aprs_is.objectsToRF  = false;
-                Config.beacon.sendViaRF     = false;
-                Config.digi.mode            = 0;
-                Config.digi.backupDigiMode  = false;
-            } else if (stationCallsignIsValid && Config.tacticalCallsign != "") {
-                beaconCallsign              = Config.tacticalCallsign;
+        if (!stationCallsignIsValid) {
+            displayShow("***** ERROR ******", "CALLSIGN = NOT VALID!", "", "Only Rx Mode Active", 3000);
+            Config.loramodule.txActive      = false;
+            Config.aprs_is.messagesToRF     = false;
+            Config.aprs_is.objectsToRF      = false;
+            Config.beacon.sendViaRF         = false;
+            Config.digi.mode                = 0;
+            Config.digi.backupDigiMode      = false;
+            if (APRSPacketLib::checkNocall(Config.callsign)) {      // NOCALL / N0CALL: nothing to APRS-IS either
                 Config.aprs_is.active       = false;
                 Config.beacon.sendViaAPRSIS = false;
-                Config.digi.backupDigiMode  = false;
             }
-        } else {
-            Config.beacon.sendViaAPRSIS = false;
-            Config.beacon.sendViaRF     = false;
+        } else if (Config.tacticalCallsign != "") {
+            beaconCallsign                  = Config.tacticalCallsign;
+            Config.aprs_is.active           = false;
+            Config.beacon.sendViaAPRSIS     = false;
+            Config.digi.backupDigiMode      = false;
         }
 
         String encodedGPS       = APRSPacketLib::encodeGPSIntoBase91(Config.beacon.latitude, Config.beacon.longitude, 0, 0, Config.beacon.symbol, false, 0, true, Config.beacon.ambiguityLevel);

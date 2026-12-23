@@ -16,6 +16,7 @@
  * along with LoRa APRS iGate. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <APRSPacketLib.h>
 #include <esp_sntp.h>
 #include "configuration.h"
 #include "network_manager.h"
@@ -32,7 +33,7 @@ bool        ntpSynced   = false;
 namespace NTP_Utils {
 
     bool setup() {
-        if (networkManager->isConnected() && Config.digi.ecoMode == 0 && Config.callsign != "NOCALL-10") {
+        if (networkManager->isConnected() && Config.digi.ecoMode == 0 && !APRSPacketLib::checkNocall(Config.callsign)) {
             long gmt = Config.ntp.gmtCorrection * 3600;
             Serial.println("[NTP] Setting up, TZ offset: " + String(gmt) + " Server: " +  Config.ntp.server);
             sntp_set_sync_interval(3 * 60 * 60 * 1000);         // Update interval 3 hours (ESP32 internal clock drift is negligible in that time)
@@ -44,7 +45,7 @@ namespace NTP_Utils {
     }
 
     void update() {
-        if (!networkManager->isConnected() || Config.digi.ecoMode != 0 || Config.callsign == "NOCALL-10") {
+        if (!networkManager->isConnected() || Config.digi.ecoMode != 0 || APRSPacketLib::checkNocall(Config.callsign)) {
             return;
         }
         if (!ntpStarted) {

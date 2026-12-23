@@ -16,6 +16,7 @@
  * along with LoRa APRS iGate. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <APRSPacketLib.h>
 #include "configuration.h"
 #include "battery_utils.h"
 #include "board_pinout.h"
@@ -326,7 +327,7 @@ namespace POWER_Utils {
         delay(1000);
         BATTERY_Utils::setup();
         BATTERY_Utils::startupBatteryHealth();
-        stationCallsignIsValid = Utils::callsignIsValid(Config.callsign);
+        stationCallsignIsValid = Utils::callsignIsValid(Config.callsign) && !APRSPacketLib::checkNocall(Config.callsign);
         setCpuFrequencyMhz(80);
     }
 
