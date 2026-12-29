@@ -32,6 +32,12 @@ bool        ntpSynced   = false;
 
 namespace NTP_Utils {
 
+    static bool readClock(struct tm* info) {    // instant read: getLocalTime(&t, 0) fails at random if millis() ticks before its first check
+        time_t now = time(nullptr);
+        localtime_r(&now, info);
+        return info->tm_year > (2016 - 1900);   // false until first NTP sync
+    }
+
     bool setup() {
         if (networkManager->isConnected() && Config.digi.ecoMode == 0 && !APRSPacketLib::checkNocall(Config.callsign)) {
             long gmt = Config.ntp.gmtCorrection * 3600;
@@ -55,7 +61,7 @@ namespace NTP_Utils {
         }
         if (!ntpSynced) {
             struct tm timeinfo;
-            if (getLocalTime(&timeinfo, 0)) {
+            if (readClock(&timeinfo)) {
                 ntpSynced = true;
                 Serial.println("[NTP] Time synced: " + getFormatedTime());
             }
@@ -65,7 +71,7 @@ namespace NTP_Utils {
     String getFormatedTime() {
         if (Config.digi.ecoMode != 0) return "DigiEcoMode Active";
         struct tm timeinfo;
-        if (!ntpStarted || !getLocalTime(&timeinfo, 0)) return "";     // 0 ms: don't wait (default timeout would block 5 s)
+        if (!ntpStarted || !readClock(&timeinfo)) return "";
         char formatedTime[9];
         strftime(formatedTime, sizeof(formatedTime), "%H:%M:%S", &timeinfo);
         return String(formatedTime);
@@ -74,7 +80,7 @@ namespace NTP_Utils {
     String getFormatedDate() {
         if (Config.digi.ecoMode != 0) return "";
         struct tm timeinfo;
-        if (!ntpStarted || !getLocalTime(&timeinfo, 0)) return "";     // 0 ms: don't wait (default timeout would block 5 s)
+        if (!ntpStarted || !readClock(&timeinfo)) return "";
         char formatedDate[11];
         strftime(formatedDate, sizeof(formatedDate), "%Y-%m-%d", &timeinfo);
         return String(formatedDate);
