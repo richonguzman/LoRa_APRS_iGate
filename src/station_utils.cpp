@@ -49,6 +49,7 @@ struct Packet25SegBuffer {
 std::vector<Packet25SegBuffer>  packet25SegBuffer;
 
 bool saveNewDigiEcoModeConfig   = false;
+bool pendingTxOff               = false;    // ?TX=OFF received: Tx is disabled after the answer has been sent
 bool packetIsBeacon             = false;
 
 
@@ -199,6 +200,10 @@ namespace STATION_Utils {
             currentIndex++;
         }
         outputPacketBuffer.clear();
+        if (pendingTxOff) {
+            Config.loramodule.txActive  = false;
+            pendingTxOff                = false;
+        }
         //
         if (saveNewDigiEcoModeConfig) {
             Config.writeFile();
@@ -225,6 +230,10 @@ namespace STATION_Utils {
                 delay(4000);
             }
         }
+        if (pendingTxOff && outputPacketBuffer.empty()) {     // answer to ?TX=OFF (and any ack) already sent
+            Config.loramodule.txActive  = false;
+            pendingTxOff                = false;
+        }
         if (saveNewDigiEcoModeConfig) {
             Config.writeFile();
             delay(1000);
@@ -234,6 +243,7 @@ namespace STATION_Utils {
     }
 
     void addToOutputPacketBuffer(const String& packet, bool flag) {
+        if (packet == "") return;                   // never queue an empty packet
         outputPacketBuffer.emplace_back(OutputPacketBuffer{packet, flag});
     }
 

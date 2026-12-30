@@ -92,6 +92,18 @@ int main() {
     check("no path at all", 1,
           "F4MLV-7>APLRT1:=/8gk=NmQF[LWQ", NONE);
 
+    check("WIDE1-1 not the first hop -> refused", 1,
+          "F4MLV-7>APLRT1,F6DEV-10,WIDE1-1:=/8gk=NmQF[LWQ", NONE);
+
+    std::printf("\n-- backup digi : WIDE1-1 fill-in while mode is 0 --\n");
+    backupDigiMode = true;
+    check("WIDE1-1 consumed", 0,
+          "F4MLV-7>APLRT1,WIDE1-1:=/8gk=NmQF[LWQ",
+          "F4MLV-7>APLRT1,F4MLV-10*:=/8gk=NmQF[LWQ");
+    check("own callsign after WIDE1-1 refused", 0,
+          "F4MLV-7>APLRT1,WIDE1-1,F4MLV-10:=/8gk=NmQF[LWQ", NONE);
+    backupDigiMode = false;
+
     std::printf("\n-- mode 2 : WIDE1-1 + WIDE2-n --\n");
     check("WIDE1-1 first", 2,
           "F4MLV-7>APLRT1,WIDE1-1,WIDE2-1:=/8gk=NmQF[LWQ",

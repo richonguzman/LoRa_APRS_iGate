@@ -31,7 +31,6 @@
 extern Configuration    Config;
 extern uint32_t         lastScreenOn;
 extern APRSPacket       lastAprsPacket;
-extern String           iGateBeaconPacket;
 extern String           firstLine;
 extern String           secondLine;
 extern String           thirdLine;
@@ -234,14 +233,13 @@ namespace DIGI_Utils {
             // has already appeared in the used path. The time-based duplicate
             // cache is not an anti-loop mechanism: the same frame may return
             // after its window has expired or after a restart.
-            if ((digiMode == 1 || digiMode == 2) &&
+            if ((digiMode == 1 || digiMode == 2 || backupDigiMode) &&
                 pathContainsCallsign(tempPath, stationCallsign)) return "";
 
-            int wide1Index = pathTokenIndex(tempPath, "WIDE1-1");
-            if (wide1Index != -1 && (digiMode == 1 || digiMode == 2)) {                     // WIDE1-1
+            if (tempPath.indexOf("WIDE1-1") != -1 && (digiMode == 1 || digiMode == 2 || backupDigiMode)) {    // WIDE1-1
                 if (tempPath.indexOf("*") != -1 ) return "";                                // "*" shouldn't be in WIDE1-1 (only) type of packet
-                tempPath = tempPath.substring(0, wide1Index) + stationCallsign + "*" +
-                           tempPath.substring(wide1Index + 7);
+                if (pathTokenIndex(tempPath, "WIDE1-1") != 0) return "";                    // WIDE1-1 must be the first hop
+                tempPath = stationCallsign + "*" + tempPath.substring(7);
             } else if (digiMode == 2) {                                                     // Configured regional alias
                 tempPath = cleanPath(path);
                 tempPath = consumeRegionalHop(tempPath, stationCallsign);
@@ -253,8 +251,10 @@ namespace DIGI_Utils {
             packetToRepeat = packet.substring(0, packet.indexOf(",") + 1);
             packetToRepeat += tempPath;
         } else {   // CrossFreq Digipeater
+            String cleanedPath = cleanPath(path);
+            if (pathTokenIndex(cleanedPath, stationCallsign) != -1 ||
+                pathTokenIndex(cleanedPath, stationCallsign + "*") != -1) return "";         // stationCallsign shouldn't be in path (exact token, path only)
             packetToRepeat = cleanPath(packet.substring(0, suffixIndex));
-            if (packetToRepeat.indexOf(stationCallsign) != -1) return "";                   // stationCallsign shouldn't be in path
             packetToRepeat += ",";
             packetToRepeat += stationCallsign;
             packetToRepeat += "*";
