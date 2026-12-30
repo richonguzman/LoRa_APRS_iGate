@@ -277,7 +277,7 @@ bool Configuration::readFile() {
         wifiAutoAP.timeout              = data["wifi"]["autoAP"]["timeout"] | 10;
 
         if (data["callsign"].isNull()) needsRewrite = true;
-        callsign                        = data["callsign"] | "NOCALL-10";
+        callsign                        = data["callsign"] | "N0CALL-10";
         if (data["tacticalCallsign"].isNull()) needsRewrite = true;
         tacticalCallsign                = data["tacticalCallsign"] | "";
 
@@ -483,7 +483,7 @@ bool Configuration::readFile() {
         if (data["other"]["rebootMode"].isNull() ||
             data["other"]["rebootModeTime"].isNull()) needsRewrite = true;
         rebootMode                      = data["other"]["rebootMode"] | false;
-        rebootModeTime                  = data["other"]["rebootModeTime"] | 6;
+        rebootModeTime                  = data["other"]["rebootModeTime"] | 0;
 
         if (data["other"]["rememberStationTime"].isNull()) needsRewrite = true;
         rememberStationTime             = data["other"]["rememberStationTime"] | 30;
@@ -549,7 +549,7 @@ void Configuration::setDefaultValues() {
     beacon.symbol                   = "a";
     beacon.path                     = "WIDE1-1";
 
-    beacon.sendViaAPRSIS            = true;
+    beacon.sendViaAPRSIS            = false;
     beacon.sendViaRF                = false;
     beacon.beaconFreq               = 1;
 
