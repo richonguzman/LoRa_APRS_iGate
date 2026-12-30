@@ -195,7 +195,7 @@ namespace WX_Utils {
             case 1:
                 return "00" + strTemp;
             case 2:
-                return "0" + strTemp;
+                return (sensorTemp < 0) ? "-0" + strTemp.substring(1) : "0" + strTemp;
             case 3:
                 return strTemp;
             default:
@@ -315,7 +315,7 @@ namespace WX_Utils {
         if (isnan(newTemp) || isnan(newHum) || isnan(newPress)) {
             Serial.println("BME/BMP/Si7021 Module data failed");
             fifthLine = "";
-            return ".../...g...t...";
+            return "g...t...";
         } else {
             String tempStr = generateTempString(((newTemp + Config.wxsensor.temperatureCorrection) * 1.8) + 32);
 
@@ -338,7 +338,7 @@ namespace WX_Utils {
             fifthLine += presStr.substring(0,4);
             fifthLine += "hPa";
 
-            String wxPayload = ".../...g...t";
+            String wxPayload = "g...t";     // wind goes in the compressed position (csT)
             wxPayload += tempStr;
             wxPayload += "h";
             wxPayload += humStr;

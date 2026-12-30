@@ -41,7 +41,7 @@ static String encodedPosition() {
 static String wxField() {
     if (!Config.wxsensor.active) return "";
     String wx = Wx::readAprs();
-    return wx.length() ? wx : ".../...g...t...";
+    return wx.length() ? wx : "g...t...";
 }
 
 String buildAprsisLine() {
