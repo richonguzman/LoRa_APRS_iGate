@@ -38,7 +38,7 @@ static String tempString(float degF) {       // temperature in Fahrenheit, 3 dig
     String s = String((int)degF);
     switch (s.length()) {
         case 1:  return "00" + s;
-        case 2:  return "0" + s;
+        case 2:  return (degF < 0) ? "-0" + s.substring(1) : "0" + s;
         case 3:  return s;
         default: return "-999";
     }
@@ -140,7 +140,7 @@ void setup() {
 
 bool present() { return bmpPresent || bme680Present || shtPresent; }
 
-// APRS weather payload: ".../...g...t<TTT>[h<HH>][b<PPPPP>]". Temperature comes
+// APRS weather payload: "g...t<TTT>[h<HH>][b<PPPPP>]". Temperature comes
 // from whichever sensor is present (SHT40 preferred); humidity from the SHT40 or
 // BME680, pressure from the BME680 or BMP280. A BME680 also appends its gas/VOC
 // resistance ("Gas: <k>Kohms", matching the ESP32 wx_utils.cpp). Absent fields
@@ -169,9 +169,9 @@ String readAprs() {
         if (isnan(tC) && !isnan(bt)) tC = bt;          // fall back to BMP280 temp
     }
 
-    if (isnan(tC)) return ".../...g...t...";
+    if (isnan(tC)) return "g...t...";
 
-    String wx = ".../...g...t";
+    String wx = "g...t";     // wind goes in the compressed position (csT)
     wx += tempString((tC + Config.wxsensor.temperatureCorrection) * 1.8f + 32.0f);
     wx += "h";
     wx += isnan(rh) ? String("..") : humString(rh);

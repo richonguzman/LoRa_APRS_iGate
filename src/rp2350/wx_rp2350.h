@@ -13,7 +13,7 @@ namespace Wx {
     // True once a BMP280 or SHT40 answered on the bus at setup().
     bool present();
 
-    // APRS weather payload: ".../...g...t<TTT>[h<HH>][b<PPPPP>]" (temp degF,
+    // APRS weather payload: "g...t<TTT>[h<HH>][b<PPPPP>]" (temp degF,
     // humidity %, pressure 0.1 hPa; absent fields omitted). Returns "" if no
     // sensor was detected. Call from netTask only (single Wire owner).
     String readAprs();

@@ -203,7 +203,7 @@ namespace Utils {
             #endif
 
             if (Config.wxsensor.active) {
-                String sensorData = (wxModuleType == 0) ? ".../...g...t..." : WX_Utils::readDataSensor();
+                String sensorData = (wxModuleType == 0) ? "g...t..." : WX_Utils::readDataSensor();
                 aprsisBeaconPacket  += sensorData;
                 loraBeaconPacket    += sensorData;
             }
